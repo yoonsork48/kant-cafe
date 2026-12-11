@@ -1,7 +1,5 @@
 // 1. 변수 타입 표기
-const name: string = "아메리카노";
 const price: number = 3000;
-const size: string = "tall";
 
 let quantity: number = 2;
 quantity = quantity + 1;
@@ -36,3 +34,29 @@ const labels: string[] = drinks.map(
   (drink) => `${drink.name} ${drink.price}원`,
 );
 console.log(labels);
+
+// spread syntax
+const item = { a: 1, b: 2 };
+console.log(item, { ...item, b: 3 });
+// {...item} // {a:1, b:2}
+// {...item, b:3}  // {a:1, b:2, b:3} -> {a:1, b:3}
+
+// {menu:아아, quantity:1}
+// {...item, quantity:2} // {menu:아아, quantity:1, quantiry:2} -> {menu:아아, quantiry:2}
+
+// reduce 문법
+
+// filter 함수 문법
+const ages = [5, 12, 20, 31];
+const adults = ages.filter((age) => age >= 18);
+console.log(adults);
+
+// 객체 배열
+const menuList = [
+  { name: "아메리카노", price: 3000 },
+  { name: "카페모카", price: 4000 },
+  { name: "자몽티", price: 4500 },
+];
+
+const search = menuList.filter((m) => m.name.includes("아이스크림"));
+console.log(search.map((m) => m.name));
